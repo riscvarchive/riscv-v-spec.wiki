@@ -1,0 +1,12 @@
+== RISC-V V Extension Wiki
+
+This page is intended to present design rationale and notes on future extensions that are currently out of scope.
+
+=== Features deferred to V++ 64-bit instruction encoding
+
+* Statically encoding SEW and LMUL
+* Predicating instructions with the complement of v0
+* Predicating instructions with a register other than v0
+** Note, for straightforward implementations, this feature adds another regfile read port (or map-table read port for renamed implementations)
+* Indexed memory accesses that implicitly scale the index by SEW/8
+* Indexed memory accesses that decouple index width from data width
