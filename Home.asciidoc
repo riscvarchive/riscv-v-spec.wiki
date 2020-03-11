@@ -20,9 +20,8 @@ This page is intended to present design rationale and notes on future extensions
   * BaseReg + scale * IndexReg + offset
 
 * Combinatoric explosion of operand types
+  * This has historically been the biggest reason why I (Ag) want more than 32 bits of instruction for vectors - all of the following are fairly simple and could fit in the RV32 format but there are just too many of them!
 
-   This has historically been the biggest reason why I (Ag) want more than 32 bits of instruction for vectors -
-   all of the following are fairly simple and could fit in the RV32 format but there are just too many of them!
 
    * Mixed width, widening
        * e.g. vs1.8[i] * vs2.16[i]   =+ vd.32[i]
