@@ -7,8 +7,8 @@ This page is intended to present design rationale and notes on future extensions
 * Statically encoding SEW and LMUL
 
 * Predicates
-  * Predicating instructions with the complement of v0
-  * Predicating instructions with a register other than v0
+  ** Predicating instructions with the complement of v0
+  ** Predicating instructions with a register other than v0
 
 ** Note, for straightforward implementations, this feature adds another regfile read port (or map-table read port for renamed implementations)
 
