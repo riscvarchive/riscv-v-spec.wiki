@@ -10,7 +10,8 @@ This page is intended to present design rationale and notes on future extensions
   * Predicating instructions with the complement of v0
   * Predicating instructions with a register other than v0
 
-  Note, for straightforward implementations, this feature adds another regfile read port (or map-table read port for renamed implementations)
+  Note, for straightforward implementations, 
+  this feature adds another regfile read port (or map-table read port for renamed implementations)
 
   * 2 input predicates? - useful in SIMT emulation (aggressive, interleaving diverged)
 
@@ -20,8 +21,8 @@ This page is intended to present design rationale and notes on future extensions
   * BaseReg + scale * IndexReg + offset
 
 * Combinatoric explosion of operand types
-  * This has historically been the biggest reason why I (Ag) want more than 32 bits of instruction for vectors - all of the following are fairly simple and could fit in the RV32 format but there are just too many of them!
-
+  This has historically been the biggest reason why I (Ag) want more than 32 bits of instruction for vectors - 
+  all of the following are fairly simple and could fit in the RV32 format but there are just too many of them!
 
    * Mixed width, widening
        * e.g. vs1.8[i] * vs2.16[i]   =+ vd.32[i]
@@ -61,6 +62,12 @@ This page is intended to present design rationale and notes on future extensions
    * e.g. instead of having reductions always write vd[0], and "wasting" rest of vd, specify which vector element the reduction "scalar" should be written to
       * both static, and dynamic determined by another scalar
    * similarly for "large scalars" that occupy more than one vector element * LMUL max, as occurs in some crypto instruction proposals
+
+* Instructions with three inputs, non-source destroying
+   * vd := vs1*vs2 + vs3
+   * vector BitBlt funnel "shift"
+      * to use vectors for block copies without misaligned
+      e.g. vd[i] := concat(vs1,vs2)[i+offset], i := 0..VLEN/SEW-1
 
  
 
