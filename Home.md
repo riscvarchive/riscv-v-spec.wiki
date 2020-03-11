@@ -63,12 +63,13 @@ This page is intended to present design rationale and notes on future extensions
       * both static, and dynamic determined by another scalar
    * similarly for "large scalars" that occupy more than one vector element * LMUL max, as occurs in some crypto instruction proposals
 
-* Instructions with three inputs, non-source destroying
+* More Instructions with three inputs, non-source destroying
    * vd := vs1*vs2 + vs3
    * vector BitBlt funnel "shift"
       * to use vectors for block copies without misaligned
-      e.g. vd[i] := concat(vs1,vs2)[i+offset], i := 0..VLEN/SEW-1
-
+~~~
+         e.g. vd[i] := concat(vs1,vs2)[i+offset], i := 0..VLEN/SEW-1
+~~~
  
 
 
